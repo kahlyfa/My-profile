@@ -1,0 +1,324 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap');
+
+:root {
+    --color-body: #000;
+    --color-heading:#000 ;
+    --color-base: #000;
+    --color-base2: #ffffffa9;
+    --color-brand: #000;
+    --color-brand2:#fff;
+    --sidebar-width: 240px;
+    --font-base: "roboto", "Bai jamjuree";
+}
+
+
+body{
+    background-color: var(--color-base2);
+    color: var(--color-body);
+    font-family: var(--font-base);
+    user-select: none;
+}
+
+h2,h3,h4,h5,h6 {
+    color: #ffa500;
+    font-weight: 700;
+    user-select: none;
+}
+
+a{
+    text-decoration: none;
+    color: orange;
+    transition: all 0.4s ease;
+    user-select: none;
+}
+a:hover{
+    color: var(--color-brand);
+}
+
+.profile-img{
+    width: 100%;
+}
+
+.text-brand{
+    color: orange;
+}
+
+.bg-base{
+    background-color: #fff;
+}
+
+.full-height{
+    min-height: 100vh;
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    padding-bottom: 80px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+} 
+
+.shadow-effect{
+    transition: all 0.5s;
+}
+
+.iconbox{
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background-color: var(--color-brand2);
+    color: var(--color-base);
+}
+
+.shadow-effect:hover{
+    box-shadow: -6px 6px 0 0 var(--color-brand);
+}
+
+/* NAVBAR */
+.navbar{
+    background-color: var(--color-base);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(0, 0, 0, 0.807);
+    border-radius: 12px;
+    border: 1px solid rgba(209, 213, 219, 0.667);
+}
+.navbar .nav-link{
+    font-weight:700;
+    text-transform: uppercase;
+    color:#fff;
+}
+
+.navbar .nav-link:hover{
+    color: #ffa500;
+}
+
+.navbar .nav-link.active{
+    color: #ffa500;
+}
+
+@media (min-width: 992px){
+    .navbar{
+        min-height: 100vh;
+        width: var(--sidebar-width);
+        background: linear-gradient(rgba(177, 209, 213, 0.8), rgba(150, 237, 249, 0.8)), url(/assets/Image/background\ photo\ \(1\).jpg);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .navbar-brand img{
+        border: 8px solid #fff;
+    }
+
+    #content-wrapper {
+        padding-left: var(--sidebar-width);
+    }
+
+    .navbar .nav-link{
+        color: #000;
+    }
+
+    .navbar .nav-link.active{
+        color: #ffa500;
+    }
+}
+
+.btn{
+    padding: 12px 28px;
+    font-weight:700;
+}
+
+.btn-brand{
+    background-color: orange;
+    border-color: #fff;
+    color: var(--color-base);
+}
+
+.btn-brand:hover,
+.btn-brand:focus{
+    background-color: var(--color-brand);
+    color: #ffa500;
+    border-color: var(--color-brand2);
+}
+
+.link-custom{
+    font-weight: 700;
+    position: relative;
+}
+
+.link-custom::after{
+    content: "";
+    width: 0%;
+    height: 2px;
+    background-color:var(--color-brand);
+    position: absolute;
+    left: 0;
+    top: 110%;
+    transition: all 0.4s ;
+}
+
+.link-custom:hover::after{
+    width: 101%;
+}
+
+/* CARD */
+.card-custom .card-custom-image{
+    overflow: hidden;
+}
+
+.card-custom .card-custom-image img{
+    transition: all 0.4s ease;
+}
+
+.card-custom:hover .card-custom-image img{
+    transform: scale(1.005);
+}
+
+/* IFRAME PROJECT PREVIEW */
+.iframe-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.project-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    pointer-events: none;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.iframe-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .iframe-overlay {
+    opacity: 1;
+}
+
+.project-card:hover .project-iframe {
+    transform: scale(1.05);
+}
+
+.iframe-overlay .btn {
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .iframe-overlay .btn {
+    transform: translateY(0);
+}
+
+/* BLOG CARDS */
+.blog-image-wrapper {
+    height: 200px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-category-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+}
+
+.blog-category-badge .badge {
+    padding: 6px 12px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.blog-icon-overlay {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.blog-card:hover .blog-icon-overlay {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.blog-card h5 {
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #000;
+}
+
+.blog-card:hover h5 {
+    color: #ffa500;
+}
+/* //CARD */
+
+
+/* CONTACT */
+#contact .form-control {
+    background-color: #fff;
+    border-color: var(--color-base);
+    color: var(--color-body);
+    user-select: none;
+}
+
+#contact .form-control:focus {
+border-color: var(--color-brand);
+box-shadow: none;
+}
+
+#contact .form-control::placeholder {
+    color: #000;
+}
+#contact input.form-control {
+    height: 44px;
+}
+
+/* social icons */
+
+
+.social-links a {
+    font-size: 28px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-base);
+    border-radius: 8px;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover{
+    color: #fff;
+    background: #ffa500;
+    transform: translateY(-3px);
+}
